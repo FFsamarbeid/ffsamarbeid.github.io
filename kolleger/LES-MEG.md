@@ -44,6 +44,7 @@ Bilder til en HTML-fil legges i en mappe med samme navn som filen.
 
 ### Geografi
 - `geografi/landskap`
+- `geografi/krefter`
 - `geografi/klima`
 - `geografi/befolkning`
 - `geografi/ressurser`
