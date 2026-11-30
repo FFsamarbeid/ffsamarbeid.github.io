@@ -1,0 +1,60 @@
+name: Oppdater samlingen
+
+on:
+  schedule:
+    - cron: "23 3 * * *" # hver natt (UTC)
+  workflow_dispatch: # knappen "Run workflow"
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: oppdater
+  cancel-in-progress: false
+
+jobs:
+  oppdater:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publiser.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # Henting skjer bare i fellessamlingen. I kopier (forks) blir egne endringer stående.
+      - name: Hent fellesfag
+        if: github.repository == 'FFsamarbeid/ffsamarbeid.github.io'
+        uses: actions/checkout@v7
+        with:
+          repository: fellesfag/fellesfag.github.io
+          path: _kilde
+          persist-credentials: false
+
+      - name: Kopier til fra-fellesfag
+        if: github.repository == 'FFsamarbeid/ffsamarbeid.github.io'
+        run: |
+          test -f _kilde/innhold.js
+          rsync -a --delete --exclude .git --exclude .github _kilde/ fra-fellesfag/
+          rm -rf _kilde
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fra-fellesfag
+          if ! git diff --cached --quiet; then
+            git commit -m "Hentet oppdateringer fra fellesfag"
+            git pull --rebase
+            git push
+          fi
+
+      - name: Bygg nettsiden
+        run: node skript/bygg.mjs
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: publiser
+        uses: actions/deploy-pages@v5
