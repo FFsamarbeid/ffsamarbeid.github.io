@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testoppdrag – Fellesfag</title>
+<style>
+@font-face{font-family:"Overskrift";src:url("../fonter/overskrift.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Tekst";src:url("../fonter/tekst.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Tekst";src:url("../fonter/tekst-fet.woff2") format("woff2");font-weight:700;font-display:swap}
+*{box-sizing:border-box}body{margin:0;font:18px/1.55 "Tekst",system-ui,sans-serif;background:#eef5f4;color:#102f38}
+main{max-width:760px;margin:auto;padding:20px}a{color:#12525c}h1,h2{font-family:"Overskrift",system-ui,sans-serif}h1{color:#8a3b12;font-size:2.4rem;margin:.4em 0}section{background:#fff;border-radius:16px;padding:24px;margin-top:16px}
+h2{margin-top:0;font-size:1.3rem}label{display:block;font-weight:700;margin:12px 0 4px}
+textarea{width:100%;min-height:110px;font:inherit;padding:10px;border:2px solid #9bb5b5;border-radius:6px}
+button,a.dl{display:inline-block;font:inherit;font-weight:700;background:#173f4a;color:#fff;border:0;border-radius:99px;padding:10px 18px;margin:8px 8px 0 0;cursor:pointer;text-decoration:none}
+button:disabled{opacity:.4;cursor:default}a.dl{background:#8f4b1c}button.lys{background:#fff;color:#173f4a;box-shadow:inset 0 0 0 2px #173f4a}.last-ned{border:0}video{width:100%;margin-top:12px;border-radius:6px;background:#000}audio{width:100%;margin-top:12px}[hidden]{display:none!important}
+</style>
+<link rel="stylesheet" href="../felles/svar.css?v=20261130p"></head><body><main>
+<p><a href="../index.html#/norsk/skriving">← Tilbake til Skriving i yrket</a></p>
+<h1>Testoppdrag</h1>
+<p>Ingenting sendes fra denne siden. Svarene lagres bare i denne nettleseren. Last ned filene, og legg dem ved i oppgaven i Teams.</p>
+
+<section><h2>1. Skriv</h2><div id="q"></div>
+<button id="clear" class="lys">Tøm svarene</button></section>
+
+<section><h2>2. Spill inn</h2>
+<button id="a">Start lydopptak</button><button id="v">Start filmopptak</button><button id="stop" disabled>Stopp</button>
+<p id="status" role="status"></p><video id="live" muted playsinline hidden></video><div id="result"></div></section>
+<section class="last-ned" id="last-ned"><h2>3. Lever</h2></section>
+</main>
+<script>
+// BYTT UT SPØRSMÅLENE HER
+const QUESTIONS = ["Hva gikk oppdraget ut på?", "Hva gjorde du, og hvorfor?", "Hva vil du gjøre annerledes neste gang?"];
+const KEY = "testoppdrag", $ = id => document.getElementById(id);
+let saved = []; try { saved = JSON.parse(localStorage.getItem(KEY)) || []; } catch(e) {}
+const boxes = QUESTIONS.map((q,i) => {
+  const l = document.createElement("label"), t = document.createElement("textarea");
+  l.textContent = q; l.htmlFor = t.id = "s" + i; t.value = saved[i] || "";
+  t.oninput = () => { try { localStorage.setItem(KEY, JSON.stringify(boxes.map(b => b.value))); } catch(e) {} };
+  $("q").append(l, t); return t;
+});
+$("clear").onclick = () => { if (confirm("Slette alle svarene?")) { boxes.forEach(b => b.value = ""); try { localStorage.removeItem(KEY); } catch(e) {} Svar.tom(); } };
+
+
+let rec;
+async function start(video) {
+  $("a").disabled = $("v").disabled = true;
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({audio:true, video});
+    const types = video ? ["video/mp4","video/webm"] : ["audio/mp4","audio/webm"];
+    const type = types.find(t => MediaRecorder.isTypeSupported(t));
+    rec = new MediaRecorder(stream, type ? {mimeType:type} : {});
+  } catch(e) {
+    stream?.getTracks().forEach(t => t.stop());
+    $("a").disabled = $("v").disabled = false;
+    $("status").textContent = "Fikk ikke startet. Gi nettleseren tilgang til mikrofon og kamera."; return;
+  }
+  const parts = [];
+  rec.ondataavailable = e => parts.push(e.data);
+  rec.onstop = () => {
+    stream.getTracks().forEach(t => t.stop()); $("live").hidden = true;
+    const blob = new Blob(parts, {type: rec.mimeType}), url = URL.createObjectURL(blob);
+    const p = document.createElement(video ? "video" : "audio"); p.controls = true; p.src = url;
+    const a = document.createElement("a"); a.className = "dl"; a.href = url;
+    a.download = (video ? "film." : "lyd.") + (rec.mimeType.includes("mp4") ? (video ? "mp4" : "m4a") : "webm");
+    a.textContent = "Last ned opptaket";
+    $("result").append(p, a);
+    $("a").disabled = $("v").disabled = false; $("stop").disabled = true; $("status").textContent = "Opptaket er klart. Last det ned før du lukker siden.";
+  };
+  if (video) { $("live").srcObject = stream; $("live").hidden = false; $("live").play(); }
+  rec.start(); $("stop").disabled = false; $("status").textContent = "Tar opp …";
+}
+$("a").onclick = () => start(false); $("v").onclick = () => start(true); $("stop").onclick = () => rec.stop();
+addEventListener("beforeunload", e => { if ($("result").children.length || rec?.state === "recording") e.preventDefault(); });
+</script>
+<script src="../felles/svar.js?v=20261130p" data-tittel="Testoppdrag" data-fil="testoppdrag"></script>
+</body></html>
