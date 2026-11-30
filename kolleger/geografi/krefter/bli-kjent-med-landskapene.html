@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bli kjent med landskapene</title>
+<style>
+  :root{
+    --bg:#f3f5f7; --fg:#15191e; --muted:#5b6570; --card:#fff; --line:#d8dde3;
+    --pri:#1d5fd1; --pri-bg:#e8f0ff; --ok:#16833f; --ok-bg:#e3f6ea; --feil:#b3182c; --feil-bg:#ffe3e6;
+    --fjord:#1f6fb2; --dal:#3c8a2e; --vidde:#a2742b; --alpint:#6a4bb5; --bre:#1d9bb0;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--fg);font:18px/1.5 -apple-system,system-ui,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+  button,select{font:inherit}
+  .wrap{width:100%;max-width:760px;margin:0 auto;padding:16px 16px calc(32px + env(safe-area-inset-bottom))}
+  header.topp{background:#15191e;color:#fff}
+  header.topp .wrap{padding-bottom:12px}
+  h1{font-size:26px;line-height:1.2;margin:4px 0 6px}
+  header.topp p{margin:0;color:#c9d1da;font-size:16px}
+  header.topp .tilbake{display:inline-block;color:#fff;font-size:15px;margin:2px 0 6px}
+  h2{font-size:22px;margin:8px 0 10px}
+  h3{font-size:18px;margin:16px 0 6px}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted)}
+  .small{font-size:15px}
+
+  nav.faner{position:sticky;top:0;z-index:5;background:#15191e;border-bottom:1px solid #2a3038}
+  nav.faner .rad{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px 8px}
+  nav.faner button{border:0;border-radius:10px;padding:10px 4px;background:transparent;color:#c9d1da;font-weight:700;font-size:15px;cursor:pointer}
+  nav.faner button[aria-selected="true"]{background:#fff;color:#15191e}
+
+  .fane{display:none}
+  .fane.aktiv{display:block}
+
+  .chip{display:inline-block;padding:2px 10px;border-radius:999px;color:#fff;font-size:14px;font-weight:700;vertical-align:middle}
+  .t-fjord{background:var(--fjord)} .t-dal{background:var(--dal)} .t-vidde{background:var(--vidde)} .t-alpint{background:var(--alpint)} .t-bre{background:var(--bre)}
+
+  .boks{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 14px}
+  .typer{display:grid;gap:10px;margin:0 0 18px}
+  .typer .boks{margin:0;border-left:6px solid}
+  .typer .boks p{margin:4px 0 0;font-size:16px}
+
+  details.ls{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 14px;overflow:hidden}
+  details.ls summary{list-style:none;cursor:pointer;display:block}
+  details.ls summary::-webkit-details-marker{display:none}
+  .bilde{position:relative;aspect-ratio:16/9;background:#c9d1da}
+  .bilde img{width:100%;height:100%;object-fit:cover;display:block}
+  .bilde .navn{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff}
+  .bilde .navn b{display:block;font-size:22px;line-height:1.2}
+  .kreditt{font-size:12px;color:var(--muted);padding:4px 14px 0}
+  .sumtekst{padding:6px 14px 12px}
+  .sumtekst .les{color:var(--pri);font-weight:700}
+  details[open] .les{display:none}
+  .innhold{padding:0 14px 16px}
+  .innhold ul{margin:4px 0 10px;padding-left:22px}
+  .innhold li{margin:0 0 6px}
+  .kraft{display:grid;gap:10px}
+  .kraft div{border-radius:12px;padding:10px 12px;font-size:16px}
+  .kraft .indre{background:#fdecdc}
+  .kraft .ytre{background:#e3f0fb}
+  .kraft b{display:block;margin-bottom:2px}
+  .begreper{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
+  .begreper span{background:var(--pri-bg);color:#123f8c;border-radius:8px;padding:2px 9px;font-size:15px;font-weight:600}
+  .form{display:inline-block;margin-left:6px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;vertical-align:1px;white-space:nowrap}
+  .f-erosjon{background:#fde3d3;color:#8a3b0c}
+  .f-avsetning{background:#dcefd9;color:#245c1c}
+  .fare{background:#fff4d6;color:#6b4b00;border-radius:12px;padding:10px 12px;font-size:16px}
+  .lukk{display:block;width:100%;margin-top:12px;padding:10px;border:2px solid var(--line);border-radius:12px;background:#fff;font-weight:700;cursor:pointer}
+
+  label.felt{display:block;font-weight:700;margin:0 0 4px}
+  select{width:100%;padding:12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--fg);margin:0 0 12px}
+  .velgrad{display:grid;gap:4px}
+  .sml{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:16px}
+  .sml th,.sml td{padding:10px 12px;vertical-align:top;text-align:left;border-top:1px solid var(--line)}
+  .sml thead th{border-top:0;background:#15191e;color:#fff}
+  .sml{table-layout:fixed}
+  .sml td{width:50%;overflow-wrap:anywhere;hyphens:auto}
+  .sml td + td{border-left:1px solid var(--line)}
+  .sml tr.lbl th{background:#f0f3f7;font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding:6px 12px}
+  .sml ul{margin:0;padding-left:18px}
+  .sml td img{width:100%;border-radius:8px;display:block;aspect-ratio:4/3;object-fit:cover}
+  .tips{background:var(--pri-bg);border-radius:14px;padding:12px 16px;margin:14px 0}
+  .tips ol{margin:6px 0 0;padding-left:22px}
+  .tips li{margin:0 0 6px}
+  .info{background:#fff4d6;color:#6b4b00;border-radius:12px;padding:10px 12px;font-weight:600;margin:0 0 12px}
+
+  .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:10px 16px;border:0;border-radius:14px;font-size:19px;font-weight:700;cursor:pointer;background:var(--pri);color:#fff}
+  .btn.ghost{background:#fff;color:var(--fg);border:2px solid var(--line)}
+  .progress{height:8px;background:#dfe4ea;border-radius:4px;overflow:hidden;margin:6px 0 14px}
+  .progress i{display:block;height:100%;background:var(--pri);width:0;transition:width .2s}
+  .qbilde{border-radius:14px;overflow:hidden;margin:0 0 10px;aspect-ratio:16/9;background:#c9d1da}
+  .qbilde img{width:100%;height:100%;object-fit:cover;display:block}
+  .spm{font-size:20px;font-weight:700;margin:0 0 12px}
+  .alt{display:grid;gap:8px;margin:0 0 12px}
+  .alt button{text-align:left;padding:14px 16px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--fg);font-weight:600;cursor:pointer}
+  .alt button.riktig{border-color:var(--ok);background:var(--ok-bg)}
+  .alt button.galt{border-color:var(--feil);background:var(--feil-bg)}
+  .alt button:disabled{cursor:default;color:var(--fg)}
+  .forklaring{border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:17px}
+  .forklaring.ok{background:var(--ok-bg);color:#0d4d25}
+  .forklaring.nei{background:var(--feil-bg);color:#6e0f1b}
+  .score{font-size:44px;font-weight:800;text-align:center;margin:10px 0 0}
+
+  .ord dt{font-weight:800;margin-top:12px}
+  .ord dd{margin:2px 0 0}
+  .ord .gruppe{font-size:15px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:20px 0 0;font-weight:800}
+
+  @media (min-width:640px){
+    .typer{grid-template-columns:repeat(2,1fr)}
+    .kraft{grid-template-columns:1fr 1fr}
+    .velgrad{grid-template-columns:1fr 1fr;gap:12px}
+  }
+</style>
+</head>
+<body>
+<header class="topp">
+  <div class="wrap">
+    <a class="tilbake" href="../../../#/geografi/krefter">← Tilbake til Indre og ytre krefter</a>
+    <h1>Tema 3: Bli kjent med landskapene</h1>
+    <p>Les om landskapene, sammenlign dem med ditt eget og test deg selv. Her skal du bare øve, ingenting blir tatt opp eller lagret.</p>
+  </div>
+</header>
+<nav class="faner" aria-label="Velg del">
+  <div class="rad" role="tablist">
+    <button role="tab" data-fane="les" aria-selected="true">Landskap</button>
+    <button role="tab" data-fane="sml" aria-selected="false">Sammenlign</button>
+    <button role="tab" data-fane="quiz" aria-selected="false">Quiz</button>
+    <button role="tab" data-fane="ord" aria-selected="false">Ordliste</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="fane aktiv" id="f-les">
+    <h2>Fem landskapstyper</h2>
+    <p class="muted small">Når du sammenligner, er det lurt å velge et landskap av en annen type enn ditt eget. Da blir det flere forskjeller å forklare.</p>
+    <div class="typer" id="typeListe"></div>
+    <h2>Landskapene</h2>
+    <p class="muted small">Trykk på et landskap for å lese mer.</p>
+    <div id="lsListe"></div>
+  </section>
+
+  <section class="fane" id="f-sml">
+    <h2>Sammenlign to landskap</h2>
+    <p class="muted small">Velg ditt eget landskap og et du vil øve på. Tabellen viser hva som er likt og ulikt.</p>
+    <div class="velgrad">
+      <div><label class="felt" for="velgA">Mitt landskap</label><select id="velgA"></select></div>
+      <div><label class="felt" for="velgB">Sammenlign med</label><select id="velgB"></select></div>
+    </div>
+    <div id="smlInfo"></div>
+    <div id="smlTabell"></div>
+    <div class="tips" id="smlTips"></div>
+  </section>
+
+  <section class="fane" id="f-quiz">
+    <div id="qStart">
+      <h2>Test deg selv</h2>
+      <p>Du får 10 spørsmål om landskapene, noen med bilde. Etter hvert svar får du en forklaring.</p>
+      <button class="btn" id="qBegynn">Start quiz</button>
+    </div>
+    <div id="qSpm" hidden>
+      <div class="muted small" id="qTeller"></div>
+      <div class="progress"><i id="qBar"></i></div>
+      <div class="qbilde" id="qBilde" hidden><img alt=""></div>
+      <p class="spm" id="qTekst"></p>
+      <div class="alt" id="qAlt"></div>
+      <div id="qForklaring"></div>
+      <button class="btn" id="qNeste" hidden>Neste</button>
+    </div>
+    <div id="qSlutt" hidden>
+      <h2>Ferdig!</h2>
+      <p class="score" id="qScore"></p>
+      <p id="qKommentar" style="text-align:center"></p>
+      <button class="btn" id="qIgjen">Prøv igjen med nye spørsmål</button>
+    </div>
+  </section>
+
+  <section class="fane" id="f-ord">
+    <h2>Ordliste</h2>
+    <p class="muted small">Fagbegreper du kan bruke når du forklarer og sammenligner landskap.</p>
+    <dl class="ord" id="ordListe"></dl>
+  </section>
+</main>
+
+<script>
+/* =====================================================================
+   INNHOLD: endre fritt. Ikke bruk tankestrek i tekstene.
+   ===================================================================== */
+
+const TYPER = {
+  fjord:  { navn: 'Fjord og kyst', kort: 'Lange, dype havarmer med bratte fjellsider, og en kyst med øyer og skjær.',
+            is: 'Breer gravde dype U-daler, helt ned under havnivå. Da isen smeltet, rant havet inn.',
+            vann: 'Elver legger igjen sand og grus i vifter og deltaer der de møter fjorden. Bølger former kysten.',
+            bruk: 'Ferdsel på sjøen, fiske og oppdrett, vannkraft, turisme.' },
+  dal:    { navn: 'Dal', kort: 'Lange senkninger med en elv i bunnen og mye løsmasser i dalsidene.',
+            is: 'Breer gjorde dalene bredere og dypere og la igjen morener.',
+            vann: 'Elva graver i dalbunnen og legger igjen sand og grus i terrasser og vifter. Den graver fortsatt, særlig ved flom.',
+            bruk: 'Jordbruk på løsmassene, skogbruk, veier og jernbane, bosetting.' },
+  vidde:  { navn: 'Vidde', kort: 'Store, flate eller bølgete områder høyt over havet, med mange vann og myrer.',
+            is: 'En stor iskappe slipte overflaten og la igjen morener, flyttblokker og eskere. Isen gravde lite i dybden.',
+            vann: 'Vannet renner sakte på flatt land, så det blir mange vann, myrer og bekker.',
+            bruk: 'Villrein og reindrift, jakt og fiske, friluftsliv, vannkraft.' },
+  alpint: { navn: 'Alpint', kort: 'Spisse tinder, skarpe egger og dype botner.',
+            is: 'Små breer (botnbreer) gravde seg inn i fjellet fra flere sider. Igjen står skarpe egger og tinder.',
+            vann: 'Vann fryser i sprekker og sprenger løs stein (frostforvitring). Steinene samler seg i urer.',
+            bruk: 'Turisme, klatring og fjellsport, vannkraft fra smeltevann.' },
+  bre:    { navn: 'Bre', kort: 'Store ismasser på land som siger sakte nedover.',
+            is: 'Breen arbeider fortsatt: den sliper og plukker berget under seg og legger igjen morener foran seg.',
+            vann: 'Smeltevann fører med seg finmalt stein og legger igjen sand og grus nedenfor breen.',
+            bruk: 'Turisme og brevandring, smeltevann til vannkraft, forskning på klima.' },
+};
+
+/* elev: true = står øverst i listen over egne landskap */
+const LANDSKAP = [
+  { id: 'sognefjorden', navn: 'Sognefjorden', type: 'fjord', elev: true, sted: 'Vestland',
+    bilde: 'bli-kjent-med-landskapene/bilder/sognefjorden.jpg', kreditt: 'Foto: Holger Uwe Schmitt, CC BY-SA 4.0, Wikimedia Commons',
+    kort: 'Norges lengste og dypeste fjord. Den går rundt 205 km inn i landet og er over 1300 meter dyp på det dypeste.',
+    indre: 'Fjellene er rester av den kaledonske fjellkjeden. Landet ble hevet for mange millioner år siden, så elvene fikk fart og gravde daler. Etter istiden har landet hevet seg igjen fordi tyngden av isen forsvant (landhevning).',
+    ytre: 'Under istidene fulgte breene de gamle elvedalene og gravde dem mye dypere. Isen var tykkest og kraftigst inne i fjorden. Derfor er fjorden dypest der og grunnere ut mot havet.',
+    landformer: [
+      ['U-dal under vann', 'Fjorden har U-form fordi isen gravde både i bunnen og på sidene.'],
+      ['Terskel', 'Et grunnere parti ytterst i fjorden, der isen hadde mindre kraft.'],
+      ['Hengende daler og fossefall', 'Sidedalene hadde mindre breer og ble ikke gravd like dypt. Elvene stuper ned i fjorden.'],
+      ['Vifter og delta', 'Elver legger igjen sand og grus der de møter fjorden. Her ligger ofte bygdene.'],
+    ],
+    ressurser: [
+      ['Vannkraft', 'Stort fall fra fjellet ned til fjorden. Billig strøm ga grunnlag for aluminiumsverk i Årdal og Høyanger.'],
+      ['Fruktdyrking', 'Mildt klima og god jord på viftene i indre Sogn.'],
+      ['Turisme', 'Nærøyfjorden, en arm av Sognefjorden, står på UNESCOs verdensarvliste.'],
+      ['Ferdsel og fiske', 'Båt og ferje, fiske og oppdrett.'],
+    ],
+    fare: 'Steinsprang og fjellskred. Et stort skred ned i fjorden kan gi en flodbølge.',
+    begreper: ['fjord', 'U-dal', 'terskel', 'hengende dal', 'vifte', 'landhevning', 'breerosjon'] },
+
+  { id: 'gudbrandsdalen', navn: 'Gudbrandsdalen', type: 'dal', elev: true, sted: 'Innlandet',
+    bilde: 'bli-kjent-med-landskapene/bilder/gudbrandsdalen.jpg', kreditt: 'Foto: Kabelleger / David Gubler, CC BY-SA 4.0, Wikimedia Commons',
+    kort: 'En av Norges lengste daler, rundt 230 km fra Lesja til Mjøsa ved Lillehammer. Elva Gudbrandsdalslågen renner gjennom hele dalen.',
+    indre: 'Berggrunnen er en del av den kaledonske fjellkjeden. Svake soner i berget gjorde det lettere for elv og is å grave akkurat her. Landhevning ga elvene fall.',
+    ytre: 'Elva har gravd dalen over svært lang tid, og breer har gjort den bredere. Da isen smeltet, ble det liggende igjen mye løsmasser: morener, og sand og grus fra smeltevannet. Elva graver fortsatt og flytter masser ved flom.',
+    landformer: [
+      ['Elveterrasser', 'Flate hyller i dalsiden. De er rester av gamle dalbunner av sand og grus som elva senere har gravd seg ned i.'],
+      ['Morener', 'Hauger og rygger av stein, grus og leire som isen la igjen.'],
+      ['Vifter', 'Sideelver legger igjen sand og grus i vifter der de kommer ned i hoveddalen.'],
+      ['U-form og V-form', 'Bred U-form der isen har gravd mest, smalere V-form der elva har gjort mest av jobben.'],
+    ],
+    ressurser: [
+      ['Jordbruk', 'Gress og husdyr på løsmassene i dalbunnen, med setring i fjellet om sommeren.'],
+      ['Skifer', 'Ottaskifer brytes i Sel og brukes til tak og heller.'],
+      ['Ferdsel', 'E6 og Dovrebanen går gjennom dalen mellom Østlandet og Trøndelag.'],
+      ['Skog og turisme', 'Skogbruk i dalsidene, turisme og vannkraft.'],
+    ],
+    fare: 'Flom og jordskred. Storofsen i 1789 er en av de verste flommene i Norges historie.',
+    begreper: ['dal', 'elveterrasse', 'morene', 'vifte', 'løsmasser', 'flom', 'elveerosjon', 'U-dal', 'V-dal', 'landhevning'] },
+
+  { id: 'hardangervidda', navn: 'Hardangervidda', type: 'vidde', elev: true, sted: 'Sør-Norge, mellom Hardanger, Numedal og Telemark',
+    bilde: 'bli-kjent-med-landskapene/bilder/hardangervidda.jpg', kreditt: 'Foto: cordyph, CC BY-SA 2.0, Wikimedia Commons',
+    kort: 'Nord-Europas største høyfjellsplatå. Det meste ligger mellom 1100 og 1300 meter over havet.',
+    indre: 'Vidda er rester av et gammelt, flatt landskap (paleisk flate) som ble slitt ned over hundrevis av millioner år. Senere ble landet hevet, så det flate landskapet nå ligger høyt.',
+    ytre: 'Forvitring og erosjon slet landskapet flatt lenge før istidene. Under istidene lå det en tykk iskappe her som slipte overflaten mer enn den gravde. Da isen smeltet, ble det liggende morener og store steiner overalt.',
+    landformer: [
+      ['Platå', 'Stort, flatt eller bølgete høyfjell.'],
+      ['Restfjell', 'Hårteigen er et fjell som står igjen fordi berget var hardere og ikke ble slitt ned.'],
+      ['Flyttblokker', 'Store steiner som isen fraktet og slapp da den smeltet.'],
+      ['Morener, vann og myrer', 'Isen la igjen løsmasser i et ujevnt lag. I forsenkningene ble det vann og myr.'],
+    ],
+    ressurser: [
+      ['Villrein', 'Europas største villreinstamme lever her.'],
+      ['Vannkraft', 'Mange vann er demmet opp og regulert.'],
+      ['Friluftsliv', 'Turisme, jakt og fiske. Store deler er nasjonalpark.'],
+      ['Beite', 'Sau beiter på vidda om sommeren.'],
+    ],
+    fare: 'Raskt værskifte, kulde og storm. Lite skred fordi landskapet er så flatt.',
+    begreper: ['vidde', 'platå', 'paleisk flate', 'restfjell', 'flyttblokk', 'morene', 'forvitring', 'landhevning'] },
+
+  { id: 'hurrungane', navn: 'Hurrungane', type: 'alpint', elev: true, sted: 'Jotunheimen, innerst i Lustrafjorden',
+    bilde: 'bli-kjent-med-landskapene/bilder/hurrungane.jpg', kreditt: 'Foto: Havardtl, CC BY-SA 4.0, Wikimedia Commons',
+    kort: 'Den mest alpine fjellgruppa i Norge, med mange tinder over 2000 meter. Store Skagastølstind er 2405 meter høy.',
+    indre: 'Fjellene består av hard, mørk bergart (blant annet gabbro) som ble skjøvet inn over annen berggrunn da den kaledonske fjellkjeden ble dannet for rundt 400 millioner år siden. Senere landhevning gjorde fjellene høye.',
+    ytre: 'Små breer lå i botner på sidene av fjellene og gravde bakover inn i fjellet. Der botner fra flere sider møtes, blir det skarpe egger og spisse tinder. Frostforvitring sprenger løs stein, og det ligger store urer under fjellsidene. Det er fortsatt små breer her.',
+    landformer: [
+      ['Botn', 'Halvrund grop i fjellsiden der en liten bre har gravd. Ofte med et lite vann i bunnen.'],
+      ['Egg', 'Skarp fjellrygg mellom to botner.'],
+      ['Tind', 'Spiss fjelltopp som står igjen når botner har gravd fra flere sider.'],
+      ['Ur', 'Haug av steinblokker under fjellsiden, laget av frostforvitring.'],
+    ],
+    ressurser: [
+      ['Turisme', 'Klatring og toppturer. Turtagrø er et kjent utgangspunkt.'],
+      ['Vannkraft', 'Smeltevann og mye nedbør gir vann til kraftverk.'],
+      ['Beite', 'Sommerbeite i dalene rundt.'],
+    ],
+    fare: 'Steinsprang, snøskred og raskt værskifte.',
+    begreper: ['alpint landskap', 'botn', 'egg', 'tind', 'ur', 'frostforvitring', 'breerosjon', 'fjellkjede', 'landhevning'] },
+
+  { id: 'stetind', navn: 'Stetind', type: 'alpint', elev: true, sted: 'Tysfjorden i Nordland',
+    bilde: 'bli-kjent-med-landskapene/bilder/stetind.jpg', kreditt: 'Foto: ZorroIII, CC BY-SA 3.0, Wikimedia Commons',
+    kort: 'Et nesten firkantet granittfjell som stiger 1392 meter rett opp fra fjorden. Stetind ble kåret til Norges nasjonalfjell i 2002.',
+    indre: 'Fjellet er av granitt, en hard bergart som ble dannet da smeltet stein (magma) størknet dypt nede i jordskorpa. Landhevning, og erosjon av bergartene som lå over, har gjort at granitten nå ligger i dagen.',
+    ytre: 'Breer har slipt fjellet fra alle kanter og laget de glatte, bratte veggene. Fjorden ved foten er gravd ut av is. Granitten har få sprekker, derfor står veggene så bratt.',
+    landformer: [
+      ['Tind', 'Spiss topp formet av is fra flere sider.'],
+      ['Glattslipte vegger', 'Isen har slipt berget glatt.'],
+      ['Fjord', 'Tysfjorden ved foten er en U-dal fylt med hav.'],
+      ['Ur', 'Steinblokker samlet under veggene.'],
+    ],
+    ressurser: [
+      ['Turisme', 'Et av de mest kjente klatrefjellene i Norge.'],
+      ['Fiske', 'Fiske og havbruk i fjorden.'],
+      ['Symbol', 'Fjellet er et nasjonalt symbol og et kjent landemerke.'],
+    ],
+    fare: 'Steinsprang og snøskred.',
+    begreper: ['alpint landskap', 'tind', 'granitt', 'magmatisk bergart', 'fjord', 'U-dal', 'breerosjon', 'landhevning'] },
+
+  { id: 'alesund', navn: 'Nærområdet: Ålesund', type: 'fjord', elev: true, sted: 'Møre og Romsdal',
+    bilde: 'bli-kjent-med-landskapene/bilder/alesund-brusdalen.jpg', kreditt: 'Foto: Diego Delso, CC BY-SA 4.0, Wikimedia Commons',
+    kort: 'Ålesund ligger på øyer helt ute ved havet. Brusdalen i nærområdet er en dal øst for byen med Brusdalsvatnet, som er drikkevannskilden til byen.',
+    indre: 'Berggrunnen er gammel gneis (grunnfjell), som ble omdannet under stort trykk og høy temperatur da fjellkjeden ble dannet. Landhevning etter istiden har løftet gamle strandlinjer over havet.',
+    ytre: 'Langs kysten har bølger, frost og is laget strandflaten: en lav og flat kyststripe med mange øyer og skjær. Isen gravde fjordene og dalene, også Brusdalen. Havet former fortsatt kysten.',
+    landformer: [
+      ['Strandflate', 'Lavt, flatt område langs kysten med øyer og skjær. Ålesund er bygd på den.'],
+      ['Skjærgård', 'Mange små øyer og skjær som skjermer mot havet.'],
+      ['U-dal med innsjø', 'Brusdalen ble gravd ut av is, og vatnet fyller dalbunnen.'],
+      ['Fjell ved havet', 'Aksla og Sukkertoppen står igjen over den lave strandflaten.'],
+    ],
+    ressurser: [
+      ['Fiskeri', 'Fiske og fiskeindustri. Ålesund er kjent for klippfisk.'],
+      ['Havn og maritim industri', 'Skipsbygging, rederier og utstyr til skip.'],
+      ['Drikkevann', 'Brusdalsvatnet gir drikkevann til byen.'],
+      ['Turisme', 'Jugendbyen og utsikten fra Aksla.'],
+    ],
+    fare: 'Storm og stormflo, og havnivåstigning i framtida. Skred i bratte fjellsider.',
+    begreper: ['strandflate', 'skjærgård', 'gneis', 'bølgeerosjon', 'fjord', 'U-dal', 'landhevning'] },
+
+  { id: 'finnmarksvidda', navn: 'Finnmarksvidda', type: 'vidde', elev: false, sted: 'Finnmark',
+    bilde: 'bli-kjent-med-landskapene/bilder/finnmarksvidda.jpg', kreditt: 'Foto: Zairon, CC BY-SA 4.0, Wikimedia Commons',
+    kort: 'Norges største vidde, rundt 22 000 km². Den ligger lavere enn Hardangervidda, mest 300 til 500 meter over havet, og har kalde vintre og lite nedbør (innlandsklima).',
+    indre: 'Berggrunnen er noe av den eldste i Norge, over to milliarder år gammel (grunnfjell). Den er slitt ned over svært lang tid til et flatt platå.',
+    ytre: 'Isen slipte overflaten og la igjen et teppe av morener. Smeltevann under isen la igjen sand og grus i lange rygger (eskere). Da isen smeltet, ble det mange vann og myrer.',
+    landformer: [
+      ['Platå', 'Stort, flatt eller svakt bølgete område.'],
+      ['Esker', 'Lang, smal rygg av sand og grus som smeltevann la igjen i tunneler under isen.'],
+      ['Morener', 'Løsmasser som isen la igjen.'],
+      ['Elvedaler og canyon', 'Altaelva har gravd det dype Sautsocanyonet der den renner ned fra vidda.'],
+    ],
+    ressurser: [
+      ['Reindrift', 'Viktig samisk næring. Reinen beiter på lav om vinteren.'],
+      ['Fiske', 'Laks i Altaelva og Tana, og fiske i vann.'],
+      ['Mineraler', 'Det har vært gruvedrift etter kobber og gull, og det letes fortsatt.'],
+      ['Skog og friluftsliv', 'Bjørk og furu, jakt og friluftsliv.'],
+    ],
+    fare: 'Sterk kulde om vinteren, og vårflom i elvene.',
+    begreper: ['vidde', 'platå', 'grunnfjell', 'esker', 'morene', 'innlandsklima', 'forvitring'] },
+
+  { id: 'hallingdal', navn: 'Hallingdal', type: 'dal', elev: false, sted: 'Buskerud, mellom Hardangervidda og Krøderen',
+    bilde: 'bli-kjent-med-landskapene/bilder/hallingdal.jpg', kreditt: 'Foto: Edoderoo, CC BY-SA 4.0, Wikimedia Commons',
+    kort: 'Dal med elva Hallingdalselva. Kjente steder er Geilo, Gol og Nesbyen. Dalen er en viktig ferdselsåre mellom Østlandet og Vestlandet.',
+    indre: 'Berggrunnen er grunnfjell, med bergarter fra den kaledonske fjellkjeden lenger vest. Landhevning gjorde at elvene fikk fall og kunne grave.',
+    ytre: 'Elva og breene har formet dalen. Isen gjorde dalen bredere og la igjen morener. Smeltevann og elva la igjen sand og grus i terrasser. Elva graver fortsatt.',
+    landformer: [
+      ['Elveterrasser', 'Flate hyller av sand og grus i dalsiden.'],
+      ['Morener', 'Løsmasser som isen la igjen.'],
+      ['Brede og smale partier', 'Der berget er hardt, er dalen smal. Der det er bløtere, er den bredere.'],
+      ['Vifter', 'Sideelver legger igjen vifter i hoveddalen.'],
+    ],
+    ressurser: [
+      ['Vannkraft', 'Vassdraget er sterkt utbygd med mange kraftverk.'],
+      ['Turisme', 'Skisteder som Geilo og Hemsedal, og mange hytter.'],
+      ['Ferdsel', 'Bergensbanen og riksvei 7 går gjennom dalen.'],
+      ['Skog og jordbruk', 'Skogbruk i dalsidene, jordbruk i dalbunnen.'],
+    ],
+    fare: 'Flom og jordskred. Dalen ligger i le for vinden fra havet, så sommeren kan bli svært varm og tørr.',
+    begreper: ['dal', 'elveterrasse', 'morene', 'vifte', 'løsmasser', 'flom', 'elveerosjon', 'U-dal', 'landhevning'] },
+
+  { id: 'jostedalsbreen', navn: 'Jostedalsbreen', type: 'bre', elev: false, sted: 'Vestland, mellom Sognefjorden og Nordfjord',
+    bilde: 'bli-kjent-med-landskapene/bilder/jostedalsbreen.jpg', kreditt: 'Foto: Ximonic (Simo Räsänen), CC BY-SA 3.0, Wikimedia Commons. Bildet viser Briksdalsbreen, en arm av Jostedalsbreen.',
+    kort: 'Den største breen på fastlandet i Europa, rundt 450 km². Den er en platåbre med mange brearmer som går ned i dalene, for eksempel Briksdalsbreen og Nigardsbreen.',
+    indre: 'Breen ligger på et høyt fjellplatå som er hevet av indre krefter. Høyden gjør at det er kaldt nok til at snøen ikke rekker å smelte om sommeren.',
+    ytre: 'Mye nedbør fra havet faller som snø. Snøen pakkes til firn og så til is, og isen siger nedover. Breen sliper og plukker berget under seg og legger igjen morener foran seg. Breen forsvant nesten helt etter siste istid og vokste fram igjen for noen tusen år siden. Nå smelter den tilbake fordi klimaet blir varmere.',
+    landformer: [
+      ['Platåbre', 'Stor iskappe som ligger på et fjellplatå.'],
+      ['Brearm', 'Del av breen som renner ned i en dal.'],
+      ['Endemorene', 'Rygg av stein og grus foran breen. Den viser hvor langt breen en gang nådde.'],
+      ['Brevann', 'Smeltevann med finmalt stein gir grønt eller grått vann.'],
+    ],
+    ressurser: [
+      ['Turisme', 'Brevandring og besøk ved brearmene. Jostedalsbreen nasjonalpark.'],
+      ['Vannkraft', 'Smeltevann fra breen går til kraftverk.'],
+      ['Forskning', 'Breen viser hvordan klimaet endrer seg.'],
+    ],
+    fare: 'Isblokker kan falle fra brearmene. Det er farlig å gå på breen uten fører på grunn av sprekker.',
+    begreper: ['bre', 'platåbre', 'firn', 'endemorene', 'morene', 'breerosjon', 'klimaendring', 'landhevning'] },
+];
+
+/* Er landformen gravd eller slitt ut (erosjon), eller lagt igjen (avsetning)?
+   Landformer som ikke står her, får ingen merkelapp. */
+const FORMTYPE = {
+  erosjon: ['U-dal under vann', 'Terskel', 'Hengende daler og fossefall', 'U-form og V-form', 'Platå', 'Restfjell',
+            'Botn', 'Egg', 'Tind', 'Glattslipte vegger', 'Fjord', 'Strandflate', 'Skjærgård', 'U-dal med innsjø',
+            'Fjell ved havet', 'Elvedaler og canyon', 'Brede og smale partier'],
+  avsetning: ['Vifter og delta', 'Elveterrasser', 'Morener', 'Vifter', 'Flyttblokker', 'Morener, vann og myrer',
+              'Ur', 'Esker', 'Endemorene'],
+};
+
+const ORDLISTE = [
+  ['Krefter', [
+    ['Indre krefter', 'Krefter fra jordas indre som bygger opp landskap: platebevegelser, fjellkjededannelse, vulkaner, jordskjelv og landhevning.'],
+    ['Ytre krefter', 'Krefter som bryter ned og flytter materiale: forvitring, erosjon og avsetning. Drives av sol, vann, is, vind og tyngdekraft.'],
+    ['Fjellkjede', 'Fjell som dannes når kontinentalplater kolliderer. Den kaledonske fjellkjeden ble dannet for rundt 400 millioner år siden.'],
+    ['Landhevning', 'Landet stiger. Etter istiden hever Norge seg fordi tyngden av isen er borte.'],
+    ['Forvitring', 'Berg brytes ned på stedet, uten å bli flyttet.'],
+    ['Frostforvitring', 'Vann fryser i sprekker, utvider seg og sprenger berget i stykker.'],
+    ['Erosjon', 'Berg og løsmasser blir slitt løs og flyttet av is, vann, vind eller bølger.'],
+    ['Avsetning', 'Materiale som blir lagt igjen når is, vann eller vind mister kraft.'],
+  ]],
+  ['Is og breer', [
+    ['Bre', 'Is på land som siger nedover fordi den er tung.'],
+    ['Firn', 'Gammel, sammenpresset snø på vei til å bli breis.'],
+    ['Breerosjon', 'Breen sliper berget glatt og plukker løs blokker.'],
+    ['Morene', 'Usortert stein, grus og leire som en bre har lagt igjen.'],
+    ['Endemorene', 'Morenerygg foran breen som viser hvor langt den nådde.'],
+    ['Flyttblokk', 'Stor stein som isen har fraktet langt og sluppet.'],
+    ['Esker', 'Lang rygg av sand og grus fra smeltevann under isen.'],
+  ]],
+  ['Landformer', [
+    ['U-dal', 'Dal med bred bunn og bratte sider, formet av is.'],
+    ['V-dal', 'Trang dal med V-form, formet av en elv.'],
+    ['Fjord', 'U-dal som er fylt med sjøvann.'],
+    ['Terskel', 'Grunt parti ytterst i en fjord.'],
+    ['Hengende dal', 'Sidedal som munner ut høyt oppe i dalsiden, ofte med foss.'],
+    ['Botn', 'Halvrund grop i fjellsiden der en liten bre har gravd.'],
+    ['Egg', 'Skarp fjellrygg mellom to botner.'],
+    ['Tind', 'Spiss fjelltopp formet av botner fra flere sider.'],
+    ['Ur', 'Haug av stein under en fjellside.'],
+    ['Vidde og platå', 'Stort, flatt område høyt over havet.'],
+    ['Paleisk flate', 'Gammelt, nedslitt slettelandskap som senere er hevet.'],
+    ['Restfjell', 'Fjell som står igjen på en slette fordi berget var hardere.'],
+    ['Elveterrasse', 'Flat hylle i dalsiden, rest av en gammel dalbunn.'],
+    ['Vifte og delta', 'Sand og grus som en elv legger igjen der den mister fart.'],
+    ['Strandflate', 'Lav, flat kyststripe med øyer og skjær.'],
+  ]],
+  ['Berggrunn og løsmasser', [
+    ['Grunnfjell', 'Den eldste berggrunnen, ofte gneis og granitt.'],
+    ['Granitt', 'Hard bergart dannet av magma som størknet dypt nede i jordskorpa.'],
+    ['Gneis', 'Bergart som er omdannet av stort trykk og høy temperatur.'],
+    ['Løsmasser', 'Løst materiale over berget: morene, sand, grus, leire og torv.'],
+  ]],
+];
+
+/* Skrevne quizspørsmål. Første svaralternativ er riktig (rekkefølgen blandes). */
+const QUIZ = [
+  { s: 'Hvorfor er Sognefjorden dypest langt inne og grunnere ut mot havet?',
+    a: ['Isen var tykkest og gravde mest inne i landet', 'Havet har gravd ut fjorden innenfra', 'Elvene var størst ytterst i fjorden', 'Et jordskjelv senket den indre delen'],
+    f: 'Isen var tykkest inne i landet og hadde mest kraft der. Ytterst var isen tynnere, og der ligger terskelen.' },
+  { s: 'Hva er en elveterrasse, slik vi finner i Gudbrandsdalen og Hallingdal?',
+    a: ['En flat hylle av sand og grus, rest av en gammel dalbunn', 'En mur bygd for å stoppe flom', 'En rygg av stein som isen har skjøvet foran seg', 'En grop der en liten bre har gravd'],
+    f: 'Elva la igjen sand og grus og gravde seg så ned i det. Restene av den gamle dalbunnen står igjen som flate hyller.' },
+  { s: 'Hvorfor er Hardangervidda så flat?',
+    a: ['Et gammelt landskap ble slitt flatt, hevet og så slipt av is', 'Lava har fylt opp alle dalene', 'Havet lå over vidda til for 100 år siden', 'Vinden har blåst bort alle fjelltoppene'],
+    f: 'Vidda er en paleisk flate: et gammelt, nedslitt landskap som ble hevet. Iskappen slipte overflaten, men gravde lite.' },
+  { s: 'Hvordan blir tinder og egger dannet, slik som i Hurrungane?',
+    a: ['Små breer graver botner fra flere sider av fjellet', 'Vulkaner bygger opp spisse topper', 'Elver graver rundt fjellene', 'Vinden sliper fjellene spisse'],
+    f: 'Botnbreer graver bakover inn i fjellet. Der flere botner møtes, står det igjen skarpe egger og spisse tinder.' },
+  { s: 'Hvorfor har Stetind så glatte og bratte vegger?',
+    a: ['Hard granitt med få sprekker er slipt av is', 'Fjellet er en gammel vulkan', 'Bølger har slått mot fjellet i millioner av år', 'Fjellet er bygd opp av løsmasser'],
+    f: 'Granitt er hard og har få sprekker, så den holder seg bratt. Isen har slipt veggene glatte.' },
+  { s: 'Hva er strandflaten, som Ålesund er bygd på?',
+    a: ['En lav, flat kyststripe laget av bølger, frost og is', 'En sandstrand som elvene har laget', 'Et område der havet har trukket seg tilbake på grunn av tørke', 'Et flatt område laget av mennesker'],
+    f: 'Strandflaten er formet av bølger, frostforvitring og is over lang tid. Den gir øyer, skjær og flatt land ved havet.' },
+  { s: 'Hva er en esker, som det er mange av på Finnmarksvidda?',
+    a: ['En lang rygg av sand og grus fra smeltevann under isen', 'En spiss fjelltopp', 'En dyp grop fylt med vann', 'En rygg av stein foran en bre i dag'],
+    f: 'Smeltevann rant i tunneler under isen og la igjen sand og grus. Da isen smeltet, sto ryggene igjen.' },
+  { s: 'Hvilken næring er spesielt viktig på Finnmarksvidda?',
+    a: ['Reindrift', 'Fruktdyrking', 'Skipsbygging', 'Aluminiumsproduksjon'],
+    f: 'Reindrift er en viktig samisk næring. Reinen beiter på lav på vidda om vinteren.' },
+  { s: 'Hvorfor er dalene viktige for ferdsel, for eksempel Hallingdal?',
+    a: ['De gir en naturlig vei gjennom fjellene, med jevn stigning', 'Det er alltid mindre snø i dalene enn ved kysten', 'Det er forbudt å bygge vei over fjellet', 'Dalene er laget av mennesker for å bygge vei'],
+    f: 'Dalene skjærer gjennom fjellene. Derfor går veier og jernbane der, som Bergensbanen i Hallingdal og E6 i Gudbrandsdalen.' },
+  { s: 'Hvordan blir snø til breis?',
+    a: ['Snøen pakkes sammen til firn og så til is', 'Snøen smelter og fryser til is hver natt', 'Havvann fryser og blir dyttet på land', 'Regn fryser på fjellet'],
+    f: 'Når det faller mer snø enn det som smelter, presses den gamle snøen sammen til firn og så til is.' },
+  { s: 'Hva viser en endemorene foran en bre?',
+    a: ['Hvor langt breen en gang nådde', 'Hvor elva begynner', 'Hvor gammel breen er', 'Hvor det var vulkaner'],
+    f: 'Breen skyver og slipper stein og grus foran seg. Ryggen blir liggende igjen når breen trekker seg tilbake.' },
+  { s: 'Hvor lever Europas største villreinstamme?',
+    a: ['Hardangervidda', 'Sognefjorden', 'Nærområdet: Ålesund', 'Stetind'],
+    f: 'Hardangervidda har store, flate beiteområder med lite folk. Der lever Europas største villreinstamme.' },
+  { s: 'Hvorfor ble det bygd aluminiumsverk i Årdal og Høyanger i Sogn?',
+    a: ['Stort fall fra fjell til fjord gir mye billig vannkraft', 'Det finnes mye aluminium i berggrunnen der', 'Det er mange turister der', 'Det er flatt og lett å bygge'],
+    f: 'Aluminiumsverk trenger mye strøm. Stort fall ned til fjorden ga mye billig vannkraft, og fjorden ga havn for skip.' },
+  { s: 'Hvilken av disse er en avsetningsform?',
+    a: ['Morene', 'Botn', 'U-dal', 'Fjord'],
+    f: 'En morene er materiale som isen har lagt igjen. Botn, U-dal og fjord er gravd ut, altså erosjonsformer.' },
+  { s: 'Hvilken av disse er en erosjonsform?',
+    a: ['Botn', 'Esker', 'Elveterrasse', 'Endemorene'],
+    f: 'En botn er gravd ut av en liten bre. De andre er laget av materiale som er lagt igjen.' },
+  { s: 'Hvilken av disse er en indre kraft?',
+    a: ['Landhevning', 'Frostforvitring', 'Breerosjon', 'Bølger'],
+    f: 'Landhevning kommer fra bevegelser i jorda. De andre er ytre krefter som bryter ned og flytter materiale.' },
+  { s: 'Hva er den største forskjellen på en vidde og et alpint landskap?',
+    a: ['Vidda er slipt flat av en stor iskappe, det alpine er gravd spisst av små breer', 'Vidda er laget av vulkaner, det alpine av elver', 'Vidda ligger alltid ved havet, det alpine i innlandet', 'Det er ingen forskjell, begge er laget av vind'],
+    f: 'En stor iskappe sliper flatt. Små botnbreer graver seg inn i fjellet og lager spisse former.' },
+  { s: 'Hva brukes Brusdalsvatnet til?',
+    a: ['Drikkevann til Ålesund', 'Vannkraft til aluminiumsverk', 'Oppdrett av laks', 'Kunstsnø til skisteder'],
+    f: 'Brusdalsvatnet ligger i en U-dal øst for Ålesund og er drikkevannskilden til byen.' },
+  { s: 'Hvorfor ligger mange bygder på vifter og deltaer innerst i fjordene?',
+    a: ['Der er det flatt land og god jord som elvene har lagt igjen', 'Der er det mest sol hele året', 'Der kan ikke skred nå', 'Der er fjorden dypest'],
+    f: 'Elvene legger igjen sand og grus der de møter fjorden. Det gir flatt land som passer for hus og jordbruk.' },
+  { s: 'Hvorfor kan flodbølger være en fare i fjordene?',
+    a: ['Store fjellskred kan falle ned i fjorden', 'Tidevannet blir veldig stort i fjordene', 'Vulkaner under fjorden kan få utbrudd', 'Isbreer flyter ut i fjorden'],
+    f: 'Når et stort fjellskred treffer fjorden, presses vannet opp i en flodbølge som kan nå bygdene.' },
+  { s: 'Hva har Gudbrandsdalen og Hallingdal til felles?',
+    a: ['Begge er daler med elv, løsmasser og terrasser', 'Begge er fjorder fylt med sjøvann', 'Begge er dekket av en bre', 'Begge ligger på en vidde'],
+    f: 'Begge er formet av elv og is, og har jordbruk, skog og viktig ferdsel i dalbunnen.' },
+  { s: 'Hvorfor smelter Jostedalsbreen tilbake i dag?',
+    a: ['Klimaet blir varmere, så mer is smelter enn det som dannes', 'Breen er ferdig med å grave', 'Landhevningen løfter breen ut av dalen', 'Folk tar is fra breen'],
+    f: 'En bre vokser når det kommer mer snø enn det som smelter. Nå er somrene varmere, så breen krymper.' },
+];
+
+/* ===================================================================== */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const chip = t => `<span class="chip t-${t}">${esc(TYPER[t].navn)}</span>`;
+const finn = id => LANDSKAP.find(l => l.id === id);
+const formtype = n => FORMTYPE.erosjon.includes(n) ? 'erosjon' : FORMTYPE.avsetning.includes(n) ? 'avsetning' : '';
+const formchip = n => { const t = formtype(n); return t ? ` <span class="form f-${t}">${t}sform</span>` : ''; };
+
+/* Faner */
+function visFane(navn) {
+  document.querySelectorAll('nav.faner button').forEach(b => b.setAttribute('aria-selected', b.dataset.fane === navn));
+  document.querySelectorAll('.fane').forEach(f => f.classList.toggle('aktiv', f.id === 'f-' + navn));
+  try { history.replaceState(null, '', '#' + navn); } catch (e) {}
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('nav.faner button').forEach(b => b.addEventListener('click', () => visFane(b.dataset.fane)));
+
+/* Landskap */
+$('#typeListe').innerHTML = Object.entries(TYPER).map(([k, t]) => {
+  const navn = LANDSKAP.filter(l => l.type === k).map(l => l.navn).join(', ');
+  return `<div class="boks" style="border-left-color:var(--${k})">${chip(k)}<p>${esc(t.kort)}</p><p class="muted">${esc(navn)}</p></div>`;
+}).join('');
+
+$('#lsListe').innerHTML = LANDSKAP.map(l => `
+  <details class="ls" id="ls-${l.id}">
+    <summary>
+      <div class="bilde"><img src="${esc(l.bilde)}" alt="${esc(l.navn)}" loading="lazy">
+        <div class="navn"><b>${esc(l.navn)}</b>${chip(l.type)}</div></div>
+      <div class="kreditt">${esc(l.kreditt)}</div>
+      <div class="sumtekst"><p class="muted small" style="margin:0 0 4px">${esc(l.sted)}</p>${esc(l.kort)} <span class="les">Les mer</span></div>
+    </summary>
+    <div class="innhold">
+      <h3>Hvordan er landskapet formet?</h3>
+      <div class="kraft">
+        <div class="indre"><b>Indre krefter</b>${esc(l.indre)}</div>
+        <div class="ytre"><b>Ytre krefter</b>${esc(l.ytre)}</div>
+      </div>
+      <h3>Landformer</h3>
+      <p class="muted small" style="margin:0 0 4px">Erosjonsform: gravd eller slitt ut. Avsetningsform: lagt igjen av is, vann eller skred.</p>
+      <ul>${l.landformer.map(([n, t]) => `<li><b>${esc(n)}</b>${formchip(n)}<br>${esc(t)}</li>`).join('')}</ul>
+      <h3>Ressurser og bruk</h3>
+      <ul>${l.ressurser.map(([n, t]) => `<li><b>${esc(n)}:</b> ${esc(t)}</li>`).join('')}</ul>
+      <h3>Farer</h3>
+      <div class="fare">${esc(l.fare)}</div>
+      <h3>Fagbegreper</h3>
+      <div class="begreper">${l.begreper.map(b => `<span>${esc(b)}</span>`).join('')}</div>
+      <button class="lukk" type="button">Lukk</button>
+    </div>
+  </details>`).join('');
+document.querySelectorAll('details.ls .lukk').forEach(b => b.addEventListener('click', () => {
+  const d = b.closest('details'); d.open = false; d.scrollIntoView({ block: 'start' });
+}));
+
+/* Sammenlign */
+const valgA = $('#velgA'), valgB = $('#velgB');
+valgA.innerHTML = LANDSKAP.filter(l => l.elev).map(l => `<option value="${l.id}">${esc(l.navn)}</option>`).join('')
+  + '<option disabled>Andre landskap:</option>'
+  + LANDSKAP.filter(l => !l.elev).map(l => `<option value="${l.id}">${esc(l.navn)}</option>`).join('');
+function fyllB() {
+  const a = finn(valgA.value), før = valgB.value;
+  const andre = LANDSKAP.filter(l => l.type !== a.type);
+  valgB.innerHTML = andre.map(l => `<option value="${l.id}">${esc(l.navn)} (${esc(TYPER[l.type].navn)})</option>`).join('');
+  if (andre.some(l => l.id === før)) valgB.value = før;
+}
+function tegnSml() {
+  const a = finn(valgA.value), b = finn(valgB.value);
+  const ta = TYPER[a.type], tb = TYPER[b.type];
+  const felles = a.begreper.filter(x => b.begreper.includes(x));
+  const bareA = a.begreper.filter(x => !b.begreper.includes(x));
+  const bareB = b.begreper.filter(x => !a.begreper.includes(x));
+  const formliste = l => `<ul>${l.landformer.map(([n]) => `<li>${esc(n)}${formchip(n)}</li>`).join('')}</ul>`;
+  const liste = arr => `<ul>${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  const begr = arr => arr.length ? `<div class="begreper">${arr.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : '<span class="muted">Ingen</span>';
+  const rad = (navn, va, vb) => `<tr class="lbl"><th colspan="2" scope="colgroup">${navn}</th></tr><tr><td>${va}</td><td>${vb}</td></tr>`;
+  $('#smlInfo').innerHTML = '<p class="info">Listen viser bare landskap av en annen type enn ditt eget, så du får øvd på å forklare forskjeller.</p>';
+  $('#smlTabell').innerHTML = `
+    <table class="sml">
+      <thead><tr><th>${esc(a.navn)}</th><th>${esc(b.navn)}</th></tr></thead>
+      <tbody>
+        ${rad('Bilde', `<img src="${esc(a.bilde)}" alt="${esc(a.navn)}">`, `<img src="${esc(b.bilde)}" alt="${esc(b.navn)}">`)}
+        ${rad('Type', chip(a.type), chip(b.type))}
+        ${rad('Hvor', esc(a.sted), esc(b.sted))}
+        ${rad('Kort fortalt', esc(a.kort), esc(b.kort))}
+        ${rad('Indre krefter', esc(a.indre), esc(b.indre))}
+        ${rad('Hva isen gjorde', esc(ta.is), esc(tb.is))}
+        ${rad('Hva vannet gjør', esc(ta.vann), esc(tb.vann))}
+        ${rad('Landformer', formliste(a), formliste(b))}
+        ${rad('Ressurser', liste(a.ressurser.map(x => x[0])), liste(b.ressurser.map(x => x[0])))}
+        ${rad('Farer', esc(a.fare), esc(b.fare))}
+        <tr class="lbl"><th colspan="2" scope="colgroup">Felles begreper</th></tr><tr><td colspan="2">${begr(felles)}</td></tr>
+        ${rad('Bare her', begr(bareA), begr(bareB))}
+      </tbody>
+    </table>`;
+  $('#smlTips').innerHTML = `
+    <b>Tenk gjennom</b>
+    <ol>
+      <li><b>Likt:</b> Hva har ${esc(a.navn)} og ${esc(b.navn)} felles? Tenk på istidene, landhevning og hvordan folk bruker landskapet.</li>
+      <li><b>Ulikt:</b> Hvorfor ser de så forskjellige ut? Var isen stor eller liten, gravde den eller slipte den, og hvor mye har vann og bølger gjort?</li>
+      <li><b>Hvorfor:</b> Forklar forskjellen med fagbegreper. Bruk minst ett begrep fra hver kolonne.</li>
+      <li><b>Folk og ressurser:</b> Hvordan påvirker landskapet hva folk lever av og hvor de bor?</li>
+    </ol>`;
+}
+valgA.addEventListener('change', () => { fyllB(); tegnSml(); });
+valgB.addEventListener('change', tegnSml);
+fyllB(); tegnSml();
+
+/* Quiz */
+const ANTALL = 10, ANTALL_BILDE = 3;
+let Q = { liste: [], i: 0, poeng: 0 };
+function lagRunde() {
+  const bilde = shuffle(LANDSKAP).slice(0, ANTALL_BILDE).map(l => ({
+    bilde: l.bilde, s: 'Hvilket landskap er dette?',
+    a: [l.navn, ...shuffle(LANDSKAP.filter(x => x.id !== l.id)).slice(0, 3).map(x => x.navn)],
+    f: `Dette er ${l.navn} (${TYPER[l.type].navn}). ${l.kort}`,
+  }));
+  const typeSpm = shuffle(LANDSKAP).slice(0, 1).map(l => ({
+    s: `Hvilken landskapstype er ${l.navn}?`,
+    a: [TYPER[l.type].navn, ...shuffle(Object.keys(TYPER).filter(k => k !== l.type)).slice(0, 3).map(k => TYPER[k].navn)],
+    f: `${l.navn} er ${TYPER[l.type].navn.toLowerCase()}: ${TYPER[l.type].kort.charAt(0).toLowerCase() + TYPER[l.type].kort.slice(1)}`,
+  }));
+  const skrevne = shuffle(QUIZ).slice(0, ANTALL - bilde.length - typeSpm.length);
+  return shuffle([...bilde, ...typeSpm, ...skrevne]).map(q => ({ ...q, riktig: q.a[0], alt: shuffle(q.a) }));
+}
+function startQuiz() {
+  Q = { liste: lagRunde(), i: 0, poeng: 0 };
+  $('#qStart').hidden = true; $('#qSlutt').hidden = true; $('#qSpm').hidden = false;
+  visSpm();
+}
+function visSpm() {
+  const q = Q.liste[Q.i];
+  $('#qTeller').textContent = `Spørsmål ${Q.i + 1} av ${Q.liste.length}`;
+  $('#qBar').style.width = (Q.i / Q.liste.length * 100) + '%';
+  const qb = $('#qBilde');
+  if (q.bilde) { qb.hidden = false; qb.querySelector('img').src = q.bilde; } else qb.hidden = true;
+  $('#qTekst').textContent = q.s;
+  $('#qForklaring').innerHTML = '';
+  $('#qNeste').hidden = true;
+  const alt = $('#qAlt'); alt.innerHTML = '';
+  q.alt.forEach(svar => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = svar;
+    b.addEventListener('click', () => svarSpm(b, svar));
+    alt.appendChild(b);
+  });
+  window.scrollTo(0, 0);
+}
+function svarSpm(knapp, svar) {
+  const q = Q.liste[Q.i], ok = svar === q.riktig;
+  if (ok) Q.poeng++;
+  $('#qAlt').querySelectorAll('button').forEach(b => {
+    b.disabled = true;
+    if (b.textContent === q.riktig) b.classList.add('riktig');
+  });
+  if (!ok) knapp.classList.add('galt');
+  const f = document.createElement('div');
+  f.className = 'forklaring ' + (ok ? 'ok' : 'nei');
+  f.innerHTML = `<b>${ok ? 'Riktig!' : 'Ikke helt. Riktig svar: ' + esc(q.riktig) + '.'}</b><br>${esc(q.f)}`;
+  $('#qForklaring').appendChild(f);
+  const n = $('#qNeste'); n.hidden = false;
+  n.textContent = Q.i === Q.liste.length - 1 ? 'Se resultatet' : 'Neste';
+  n.focus({ preventScroll: true });
+}
+function nesteSpm() {
+  Q.i++;
+  if (Q.i < Q.liste.length) return visSpm();
+  $('#qSpm').hidden = true; $('#qSlutt').hidden = false;
+  $('#qScore').textContent = `${Q.poeng} av ${Q.liste.length}`;
+  $('#qKommentar').textContent = Q.poeng >= 9 ? 'Veldig bra! Du kan landskapene godt.'
+    : Q.poeng >= 6 ? 'Godt jobbet! Les litt mer om det du bommet på, og prøv igjen.'
+    : 'Les gjennom landskapene og ordlisten, og prøv igjen. Du får nye spørsmål hver gang.';
+  window.scrollTo(0, 0);
+}
+$('#qBegynn').addEventListener('click', startQuiz);
+$('#qIgjen').addEventListener('click', startQuiz);
+$('#qNeste').addEventListener('click', nesteSpm);
+
+/* Ordliste */
+$('#ordListe').innerHTML = ORDLISTE.map(([gruppe, ord]) =>
+  `<div class="gruppe">${esc(gruppe)}</div>` + ord.map(([o, f]) => `<dt>${esc(o)}</dt><dd>${esc(f)}</dd>`).join('')
+).join('');
+
+/* Start på riktig fane hvis adressen har #sml, #quiz eller #ord */
+const start = location.hash.slice(1);
+if (['les', 'sml', 'quiz', 'ord'].includes(start)) visFane(start);
+</script>
+</body>
+</html>
