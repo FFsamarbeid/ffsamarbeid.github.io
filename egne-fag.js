@@ -46,6 +46,12 @@ const EGNE_FAG = [
         "id": "landskap",
         "navn": "Landskap og naturprosesser",
         "tekst": "Hvordan landskapet blir formet.",
+        "ressurser": []
+      },
+      {
+        "id": "krefter",
+        "navn": "Indre og ytre krefter",
+        "tekst": "Krefter i og på jorda som former landskapet.",
         "ressurser": [
           {
             "type": "Oppdrag",
