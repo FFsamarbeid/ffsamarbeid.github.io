@@ -73,6 +73,43 @@ const KOMPETANSEMAL = {
 // KOMPETANSEMÅL ØVERST PÅ EN TEMASIDE. Nøkkelen er "fag-id/tema-id" fra innhold.js.
 // "mal" er ordrett fra læreplanen, "jeg" er elevforklaringen, "eks" er praktiske eksempler.
 const TEMAMAL = {
+  "norsk/robust-til-eksamen": [
+    { mal: "bruke ulike kilder på en kritisk, selvstendig og etterrettelig måte",
+      jeg: "Å kunne vurdere om en kilde er til å stole på, og vise hvor jeg har hentet informasjonen",
+      eks: [
+        ["Oppgavetype 2", "Sammenligne et reklameinnlegg og en fagartikkel og begrunne hvem som er mest troverdig."],
+      ] },
+    { mal: "bruke relevant fagspråk til å presentere, gjøre rede for og dokumentere faglige emner og arbeidsprosesser fra eget utdanningsprogram",
+      jeg: "Å kunne bruke fagord når jeg forklarer og dokumenterer arbeid i yrket mitt",
+      eks: [
+        ["Oppgavetype 3", "Forklare hvorfor fagbegreper er viktige, eller skrive et møtereferat."],
+      ] },
+    { mal: "sammenligne særtrekk ved norsk med andre språk og vise hvordan språklige møter kan skape språkendringer",
+      jeg: "Å kunne forklare hvordan norsk endrer seg når det møter andre språk",
+      eks: [
+        ["Oppgavetype 2", "Gjøre rede for en debatt om engelske ord i norsk."],
+      ] },
+    { mal: "lese, analysere og tolke nyere skjønnlitteratur på bokmål og nynorsk og i oversettelse fra samiske og andre språk",
+      jeg: "Å kunne lese en ukjent tekst og forklare hva den handler om og hva den betyr",
+      eks: [
+        ["Oppgavetype 1", "Forklare hvordan hovedpersonen blir skildret, og vise det med et sitat."],
+      ] },
+    { mal: "gjøre rede for og reflektere over bruken av retoriske appellformer og språklige virkemidler i sakprosatekster",
+      jeg: "Å kunne forklare hvordan en tekst prøver å påvirke leseren",
+      eks: [
+        ["Oppgavetype 2", "Finne etos, patos og logos i et leserinnlegg og forklare virkningen."],
+      ] },
+    { mal: "reflektere over hvordan tekster framstiller møter mellom ulike kulturer",
+      jeg: "Å kunne tolke et møte mellom kulturer i en tekst og tenke videre om det",
+      eks: [
+        ["Oppgavetype 2", "Koble en fortelling om en skoledag til fornorskingspolitikken."],
+      ] },
+    { mal: "skrive tekster med god struktur og tekstbinding og mestre tegnsetting og rettskriving på hovedmål",
+      jeg: "Å kunne skrive en ryddig tekst med avsnitt, sammenheng og riktig tegnsetting",
+      eks: [
+        ["Oppgavetype 3", "Skrive en e-post til rektor med innledning, argumenter og avslutning."],
+      ] },
+  ],
   "norsk/muntlig": [
     { mal: "lytte til andre, bygge opp saklig argumentasjon og bruke retoriske appellformer i diskusjoner",
       jeg: "Jeg kan lytte til andre, argumentere saklig og bruke etos, logos og patos når vi diskuterer.",
@@ -96,4 +133,47 @@ const TEMAMAL = {
         ["Dokumentasjon", "Film eller ta opp at du forklarer hva du gjorde, hvilket verktøy og materiale du brukte, og hvorfor."],
       ] },
   ],
+  "norsk/kort-botid": {
+    plan: "Læreplan i norsk for språklige minoriteter med kort botid i Norge (NOR09-05)",
+    trinn: "Etter Vg2 yrkesfag",
+    lenke: "https://www.udir.no/lk20/nor09-05/kompetansemaal-og-vurdering/kv912",
+    mal: [
+      { mal: "lese nyere egnet norsk og oversatt skjønnlitteratur, samtale om innhold, tema og språklige virkemidler og vurdere tekstene ut fra egne erfaringer og referanserammer",
+        jeg: "Å kunne lese et tekstutdrag, forklare hva det handler om og se det i lys av egne erfaringer",
+        eks: [
+          ["Oppgave 1", "Lese et utdrag om å være tolk i familien og svare på tre spørsmål med hele setninger."],
+        ] },
+      { mal: "reflektere over hvordan tekster framstiller møter mellom ulike kulturer",
+        jeg: "Å kunne tenke videre om hvordan tekster viser møter mellom mennesker fra ulike kulturer",
+        eks: [
+          ["Oppgave 1", "Forklare hva et utdrag forteller om det å dele noe fra sin egen kultur."],
+        ] },
+      { mal: "uttrykke seg med forståelig uttale, forstå vanlige idiomer og ha et stort nok ordforråd til å forstå hovedinnholdet i undervisningen",
+        jeg: "Å kunne forstå vanlige uttrykk på norsk og be om hjelp når jeg ikke forstår",
+        eks: [
+          ["Ord og uttrykk", "Forklare hva «å gi en hånd» og «på sparket» betyr."],
+          ["Oppgave 2b", "Bruke setninger som «Kan du si det en gang til?» når noe er uklart."],
+        ] },
+      { mal: "sammenstille informasjon fra ulike tekster, markere sitater og vise til kilder i egne tekster",
+        jeg: "Å kunne bruke det jeg har lest i min egen tekst, og vise hvor det kommer fra",
+        eks: [
+          ["Oppgave 2a", "Velge punkter fra en artikkel og vise til teksten når jeg begrunner valget."],
+        ] },
+      { mal: "skrive enkle tekster i ulike sjangre tilpasset mottaker, formål og medium for hånd og på tastatur, og bearbeide egne tekster ut fra tilbakemeldinger og faglige kriterier",
+        jeg: "Å kunne skrive en tekst som passer til den som skal lese den, og gjøre teksten bedre etterpå",
+        eks: [
+          ["Oppgave 3a", "Skrive en e-post til rektor med argumenter og høflig språk."],
+        ] },
+      { mal: "kjenne til og bruke sentrale regler om rettskriving, formverk, setningsbygning og tekstbinding og variere ordvalg og setningsbygning i egen skriving",
+        jeg: "Å kunne binde sammen setningene mine og sjekke rettskriving og tegnsetting",
+        eks: [
+          ["Ord og uttrykk", "Bytte ut «og så» med «deretter», «fordi» eller «men»."],
+        ] },
+      { mal: "bruke relevant fagspråk til å presentere, gjøre rede for og dokumentere faglige emner og arbeidsprosesser fra eget yrkesfaglig område",
+        jeg: "Å kunne bruke fagord fra yrket mitt når jeg skriver",
+        eks: [
+          ["Oppgave 3b", "Skrive om arbeidsmiljø og samarbeid med ord som «kollega», «pålitelig» og «samarbeid»."],
+        ] },
+    ],
+  },
 };

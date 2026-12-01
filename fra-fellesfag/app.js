@@ -88,15 +88,36 @@ function kjennetegn(fag, del) {
 function temamal(fag, tema) {
   const mal = typeof TEMAMAL !== "undefined" && TEMAMAL[`${fag.id}/${tema.id}`];
   if (!mal) return [];
-  const sett = KOMPETANSEMAL[fag.id][0];
+  // Et tema kan ha egen læreplan. Da er TEMAMAL-oppføringen {plan, trinn, lenke, mal} i stedet for bare en liste med mål.
+  const liste = Array.isArray(mal) ? mal : mal.mal;
+  const sett = Array.isArray(mal) ? KOMPETANSEMAL[fag.id][0] : mal;
   const lenke = el("a", { href: sett.lenke, target: "_blank", rel: "noopener" }, sett.plan + " ↗");
   return [el("section", { class: "mal mal-tema", style: `--farge:${fag.farge}`, "aria-labelledby": "mal-tittel" },
     el("h2", { id: "mal-tittel" }, "Dette skal du lære"),
     el("p", { class: "plan" }, sett.trinn + " · ", lenke),
-    el("ul", { class: "maliste" }, ...mal.map(m => el("li", {},
+    el("ul", { class: "maliste" }, ...liste.map(m => el("li", {},
       el("p", { class: "jeg" }, m.jeg),
       el("ul", { class: "ekseliste" }, ...m.eks.map(([navn, tekst]) => el("li", {}, el("strong", {}, navn + ": "), tekst))),
       el("details", {}, el("summary", {}, "Slik står det i læreplanen"), el("p", {}, "Eleven skal kunne " + m.mal + ".")))))) ];
+}
+
+// Lista over ressurser. Har ressursene feltet "gruppe", får hver gruppe sin egen overskrift.
+function ressursliste(fag, ressurser) {
+  const grupper = [...new Set(ressurser.map(r => r.gruppe || ""))];
+  return grupper.flatMap(g => {
+    const liste = el("ul", { class: "liste" }, ...ressurser.filter(r => (r.gruppe || "") === g).map(r => {
+      const a = el("a", { href: r.lenke }, r.tittel);
+      if (/^https?:/.test(r.lenke)) { a.target = "_blank"; a.rel = "noopener"; a.append(" ↗"); }
+      // "miniatyr" er et bilde som ligger ved siden av opplegget. Stien bygges ut fra lenka, så den virker også i FFsamarbeid.
+      const rute = el("div", { class: "minirute" });
+      if (r.miniatyr) rute.append(el("img", { class: "mini", src: r.lenke.replace(/[^/]*$/, "") + r.miniatyr, alt: "", loading: "lazy" }));
+      rute.append(el("span", { class: "merke" }, r.type));
+      return el("li", { style: `--farge:${fag.farge}` },
+        // FFsamarbeid finner opplegg med «.liste h2 a», så taggen må være h2. aria-level gir riktig nivå under en gruppe.
+        rute, el("div", {}, el("h2", g ? { "aria-level": "3" } : {}, a), el("p", {}, r.tekst)));
+    }));
+    return g ? [el("h2", { class: "gruppe", style: `--farge:${fag.farge}` }, g), liste] : [liste];
+  });
 }
 
 function vis() {
@@ -146,12 +167,7 @@ function vis() {
       kort(`#/${fag.id}/${tema.id}/${u.id}`, fag.farge, u.navn, u.tekst, antall(u.ressurser.length, "ressurs", "ressurser")))));
     if (!del.ressurser.length) {
       if (!del.undertema) innhold.append(el("p", { class: "tom" }, "Det er ikke lagt ut ressurser i dette temaet ennå."));
-    } else innhold.append(el("ul", { class: "liste" }, ...del.ressurser.map(r => {
-      const a = el("a", { href: r.lenke }, r.tittel);
-      if (/^https?:/.test(r.lenke)) { a.target = "_blank"; a.rel = "noopener"; a.append(" ↗"); }
-      return el("li", { style: `--farge:${fag.farge}` },
-        el("span", { class: "merke" }, r.type), el("div", {}, el("h2", {}, a), el("p", {}, r.tekst)));
-    })));
+    } else innhold.append(...ressursliste(fag, del.ressurser));
   }
   document.title = tittel;
   main.replaceChildren(topp, innhold);

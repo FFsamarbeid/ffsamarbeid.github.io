@@ -4,6 +4,7 @@
 //   { type: "Oppdrag", tittel: "Navn", tekst: "Kort forklaring", lenke: "oppdrag/filnavn.html" },
 // type kan være f.eks. "Les", "Se", "Lytt", "Oppdrag" eller "Lenke".
 // lenke kan være en fil i dette nettstedet eller en adresse som begynner med https://
+// Vil du samle ressursene under overskrifter, gir du hver linje et felt gruppe: "Navn på gruppen".
 // Har temaet "undertema", legger du ressursen i "ressurser" under riktig undertema.
 // Husk komma etter hver } og anførselstegn rundt teksten.
 // "id" brukes i nettadressen: bare små bokstaver a–z og bindestrek.
@@ -88,6 +89,37 @@ const FAG = [
       ] },
       { id: "spraak", navn: "Språk og språkmangfold", tekst: "Dialekter, nynorsk, bokmål og samiske språk.", ressurser: [
         { type: "Oppdrag", tittel: "Typisk norsk – læringssti", tekst: "Fem stasjoner om hva som gjør norsk til norsk. Norsk Vg2.", lenke: "oppdrag/typisk-norsk.html" },
+      ] },
+      { id: "robust-til-eksamen", navn: "Robust til eksamen", tekst: "Treningen er laget ut fra tidligere gitte eksamensoppgaver til skriftlig eksamen. De nye tekstene du øver på, er generert av kunstig intelligens (AI).", ressurser: [
+        { gruppe: "Start her", type: "Øving", tittel: "Knekk oppgaveteksten", tekst: "De tre oppgavetypene, instruksjonsverbene og fargekoding.", lenke: "oppdrag/eksamen/knekk-oppgaven.html", miniatyr: "bilder/oppgaveark.svg" },
+        { gruppe: "Oppgavetype 1: kort tekst, 150–300 ord", type: "Øving", tittel: "Les og svar", tekst: "Dikt, reklame og romanutdrag. Vær sensor og bygg PEF-svar.", lenke: "oppdrag/eksamen/les-og-svar.html", miniatyr: "bilder/lupe-tekst.svg" },
+        { gruppe: "Oppgavetype 1: kort tekst, 150–300 ord", type: "Øving", tittel: "Motiv, tema og virkemidler", tekst: "Et dikt på nynorsk. Skill motiv fra tema og forklar virkningen av virkemidler.", lenke: "oppdrag/eksamen/motiv-og-tema.html", miniatyr: "bilder/oye-tanke.svg" },
+        { gruppe: "Oppgavetype 1: kort tekst, 150–300 ord", type: "Øving", tittel: "Sangtekst og stemning", tekst: "Jeg-person, virkemidler og stemning. Knytt et tema til en verselinje.", lenke: "oppdrag/eksamen/sangtekst.html", miniatyr: "bilder/hodetelefoner.svg" },
+        { gruppe: "Oppgavetype 2: tekst med vedlegg, ca. 600 ord", type: "Oppgave", tittel: "Hovedsyn og appellformer", tekst: "Avslør etos, patos og logos i et leserinnlegg på nynorsk.", lenke: "oppdrag/eksamen/paavirkning.html", miniatyr: "bilder/megafon.svg" },
+        { gruppe: "Oppgavetype 2: tekst med vedlegg, ca. 600 ord", type: "Oppgave", tittel: "Tolk et kulturmøte", tekst: "En fortelling om språk og skole, koblet til fornorskingspolitikken.", lenke: "oppdrag/eksamen/kulturmote.html", miniatyr: "bilder/to-bobler.svg" },
+        { gruppe: "Oppgavetype 2: tekst med vedlegg, ca. 600 ord", type: "Oppgave", tittel: "Reklamekampanje", tekst: "Bilde, farger og ord. Finn formålet og appellformene.", lenke: "oppdrag/eksamen/reklamekampanje.html", miniatyr: "bilder/reklametavle.svg" },
+        { gruppe: "Oppgavetype 2: tekst med vedlegg, ca. 600 ord", type: "Oppgave", tittel: "Engelsk i norsk", tekst: "En språkdebatt på arbeidsplassen. Gjør rede for synene og vei fordeler mot ulemper.", lenke: "oppdrag/eksamen/spraakendringer.html", miniatyr: "bilder/frist-deadline.svg" },
+        { gruppe: "Oppgavetype 2: tekst med vedlegg, ca. 600 ord", type: "Oppgave", tittel: "Hvor troverdig er kilden?", tekst: "Reklameinnlegg, fagartikkel og testside. Vurder og begrunn.", lenke: "oppdrag/eksamen/kildekritikk.html", miniatyr: "bilder/kildesjekk.svg" },
+        { gruppe: "Oppgavetype 2: tekst med vedlegg, ca. 600 ord", type: "Oppgave", tittel: "Personer, miljø og generasjoner", tekst: "En novelle på nynorsk om et møte ved et gjerde.", lenke: "oppdrag/eksamen/novelle.html", miniatyr: "bilder/aapen-bok.svg" },
+        { gruppe: "Oppgavetype 3: uten vedlegg, ca. 400 ord", type: "Oppgave", tittel: "Mene og forklare", tekst: "Overbevis rektor, og skriv om fagtekstene i yrket ditt.", lenke: "oppdrag/eksamen/skriv-selv.html", miniatyr: "bilder/epost.svg" },
+        { gruppe: "Oppgavetype 3: uten vedlegg, ca. 400 ord", type: "Oppgave", tittel: "Reflekter ut fra erfaringer", tekst: "God fagarbeider, og fordeler og ulemper ved en anbefaling.", lenke: "oppdrag/eksamen/reflekter.html", miniatyr: "bilder/tenke.svg" },
+        { gruppe: "Oppgavetype 3: uten vedlegg, ca. 400 ord", type: "Oppgave", tittel: "Fagbegreper i yrket", tekst: "Fagord for tømrer og anlegg, muntlig og skriftlig.", lenke: "oppdrag/eksamen/fagbegreper.html", miniatyr: "bilder/verktoy.svg" },
+        { gruppe: "Oppgavetype 3: uten vedlegg, ca. 400 ord", type: "Oppgave", tittel: "Møtereferat", tekst: "Sjangerkrav, saksliste og saklig språk.", lenke: "oppdrag/eksamen/referat.html", miniatyr: "bilder/mote.svg" },
+        { gruppe: "Språk og sjekk", type: "Øving", tittel: "Språkverkstedet", tekst: "Sitater, kilder, bindeord, og/å, da/når, komma og orddeling.", lenke: "oppdrag/eksamen/spraakverkstedet.html", miniatyr: "bilder/blyant-nokkel.svg" },
+        { gruppe: "Språk og sjekk", type: "Øving", tittel: "Sjekk teksten før du leverer", tekst: "Avsnitt, variert språk, rettskriving og sjekklister til hver oppgavetype.", lenke: "oppdrag/eksamen/sjekk-teksten.html", miniatyr: "bilder/sjekkliste.svg" },
+        { gruppe: "Øvingssett: hele prøven", type: "Prøve", tittel: "Øvingssett 1: hele prøven", tekst: "Nye tekster og oppgaver, bygd opp som skriftlig eksamen.", lenke: "oppdrag/eksamen/ovingssett.html", miniatyr: "bilder/kalender.svg" },
+        { gruppe: "Øvingssett: hele prøven", type: "Prøve", tittel: "Øvingssett 2: hele prøven", tekst: "Dikt, artikkel om dialekt, reklamekampanje og to oppgaver uten vedlegg.", lenke: "oppdrag/eksamen/ovingssett-2.html", miniatyr: "bilder/kalender.svg" },
+        { gruppe: "Øvingssett: hele prøven", type: "Prøve", tittel: "Øvingssett 3: hele prøven", tekst: "Sangtekst, kildekritikk eller novelle, fagbegreper eller referat.", lenke: "oppdrag/eksamen/ovingssett-3.html", miniatyr: "bilder/kalender.svg" },
+      ] },
+      { id: "kort-botid", navn: "Robust til eksamen: kort botid", tekst: "For elever som følger læreplanen i norsk for språklige minoriteter med kort botid i Norge. Treningen er laget ut fra tidligere gitte eksamensoppgaver til skriftlig eksamen. De nye tekstene du øver på, og tegningene, er laget med kunstig intelligens (AI).", ressurser: [
+        { gruppe: "Start her", type: "Øving", tittel: "Slik er prøven", tekst: "De tre oppgavene, oppgaveordene og en plan for hvordan du skriver.", lenke: "oppdrag/kort-botid/slik-er-proven.html", miniatyr: "bilder/oppgaveark.svg" },
+        { gruppe: "Start her", type: "Øving", tittel: "Ord og uttrykk du trenger", tekst: "Faste uttrykk fra arbeidslivet, oppgaveordene og bindeord.", lenke: "oppdrag/kort-botid/ord-og-uttrykk.html", miniatyr: "bilder/blyant-nokkel.svg" },
+        { gruppe: "Oppgave 1: tre spørsmål til et tekstutdrag", type: "Øving", tittel: "Les og svar", tekst: "Et utdrag om å være tolk i familien. Svar med hele setninger.", lenke: "oppdrag/kort-botid/les-og-svar.html", miniatyr: "bilder/lupe-tekst.svg" },
+        { gruppe: "Oppgave 2: 150–200 ord med vedlegg", type: "Øving", tittel: "Artikkel og mening", tekst: "Les en artikkel om å være lærling, velg punkter og begrunn valget.", lenke: "oppdrag/kort-botid/artikkel-og-mening.html", miniatyr: "bilder/avis.svg" },
+        { gruppe: "Oppgave 2: 150–200 ord med vedlegg", type: "Øving", tittel: "Når du ikke forstår", tekst: "En sammensatt tekst med snakkebobler, og uttrykk du kan bruke når du ikke forstår.", lenke: "oppdrag/kort-botid/nar-du-ikke-forstar.html", miniatyr: "bilder/samtale.svg" },
+        { gruppe: "Oppgave 3: 200–250 ord uten vedlegg", type: "Øving", tittel: "Skriv til noen", tekst: "E-post til rektor med argumenter, tilpasset mottaker.", lenke: "oppdrag/kort-botid/skriv-til-noen.html", miniatyr: "bilder/epost.svg" },
+        { gruppe: "Oppgave 3: 200–250 ord uten vedlegg", type: "Øving", tittel: "Skriv om jobben", tekst: "Reflekter over hvordan du kan være en god kollega.", lenke: "oppdrag/kort-botid/skriv-om-jobben.html", miniatyr: "bilder/mote.svg" },
+        { gruppe: "Øvingssett: hele prøven", type: "Prøve", tittel: "Øvingssett: hele prøven", tekst: "Oppgave 1, 2a eller 2b, og 3a eller 3b, med egne vedlegg.", lenke: "oppdrag/kort-botid/ovingssett.html", miniatyr: "bilder/kalender.svg" },
       ] },
     ] },
   { id: "samfunnskunnskap", navn: "Samfunnskunnskap", farge: "#1f4e8c",
