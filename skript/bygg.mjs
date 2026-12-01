@@ -56,6 +56,11 @@ function lagZip(navn, rot, liste, ekstra = {}) {
   return `nedlasting/${url(navn)}`;
 }
 
+// Egne logofarger (lilla), så FFsamarbeid er lett å skille fra Fellesfag
+const LOGO = { mork: "#5a2160", lys: "#c79bd0", sol: "#ffc857" };
+const IKON = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34"><clipPath id="s"><circle cx="17" cy="17" r="17"/></clipPath><circle cx="17" cy="17" r="17" fill="${LOGO.lys}"/><circle cx="17" cy="6" r="17" fill="${LOGO.mork}" clip-path="url(#s)"/><circle cx="23.1" cy="10.2" r="5.25" fill="${LOGO.sol}"/></svg>`);
+const LOGOSTIL = `<style>.logo::before{background:radial-gradient(circle at 68% 30%,${LOGO.sol} 0 5px,transparent 5.5px),${LOGO.mork};box-shadow:inset 0 -11px 0 ${LOGO.lys}}</style>`;
+
 if (!fs.existsSync(path.join(KILDE, "innhold.js"))) throw new Error(`Mangler mappen ${KILDE}`);
 fs.rmSync(UT, { recursive: true, force: true });
 fs.mkdirSync(path.join(UT, "nedlasting"), { recursive: true });
@@ -145,6 +150,8 @@ const skript = [`${KILDE}/kompetansemal.js`, "egne-mal.js", "data.js", "app.js",
   .map(s => `<script src="${s}?v=${VERSJON}"></script>`).join("\n");
 const uten = side.replace(/\s*<script\b[^>]*><\/script>/g, "");
 side = bytt(uten, "</body>", `${skript}\n</body>`);
+side = side.replace(/\s*<link rel="icon"[^>]*>/g, "");
+side = bytt(side, "</head>", `<link rel="icon" type="image/svg+xml" href="${IKON}">\n${LOGOSTIL}\n</head>`);
 fs.writeFileSync(path.join(UT, "index.html"), side);
 
 // Tilbakelenker i opplegg og Podkast-studio skal føre til denne forsiden
@@ -155,6 +162,7 @@ if (fs.existsSync(podkast)) {
   let p = les(podkast);
   p = bytt(p, "– Fellesfag</title>", `– ${NAVN}</title>`);
   p = bytt(p, ">Fellesfag</a>", `>${NAVN}</a>`);
+  p = bytt(p, "</head>", `${LOGOSTIL}\n</head>`);
   const meny = FAG.map(f => `<a href="./#/${f.id}" style="--farge:${trygg(f.farge)}">${trygg(f.navn)}</a>`).join("\n      ");
   p = p.replace(/(<nav id="meny"[^>]*>)[\s\S]*?(<a class="studiolenke")/, (_, a, b) => `${a}\n      ${meny}\n      ${b}`);
   fs.writeFileSync(podkast, p);
