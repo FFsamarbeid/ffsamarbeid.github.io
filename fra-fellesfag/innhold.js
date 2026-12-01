@@ -111,6 +111,21 @@ const FAG = [
         { gruppe: "Øvingssett: hele prøven", type: "Prøve", tittel: "Øvingssett 2: hele prøven", tekst: "Dikt, artikkel om dialekt, reklamekampanje og to oppgaver uten vedlegg.", lenke: "oppdrag/eksamen/ovingssett-2.html", miniatyr: "bilder/kalender.svg" },
         { gruppe: "Øvingssett: hele prøven", type: "Prøve", tittel: "Øvingssett 3: hele prøven", tekst: "Sangtekst, kildekritikk eller novelle, fagbegreper eller referat.", lenke: "oppdrag/eksamen/ovingssett-3.html", miniatyr: "bilder/kalender.svg" },
       ] },
+    ] },
+  { id: "samfunnskunnskap", navn: "Samfunnskunnskap", farge: "#1f4e8c",
+    tekst: "Mennesker, samfunn, demokrati og økonomi.",
+    tema: [
+      { id: "identitet", navn: "Identitet og fellesskap", tekst: "Hvem er du, og hvor hører du til?", ressurser: [] },
+      { id: "demokrati", navn: "Demokrati og medborgerskap", tekst: "Politikk, rettigheter og deltakelse.", ressurser: [] },
+      { id: "arbeidsliv", navn: "Arbeidsliv og økonomi", tekst: "Rettigheter på jobb, privatøkonomi og skatt.", ressurser: [
+        { type: "Læringssti", tittel: "Sosial likhet og ulikhet", tekst: "Ni stasjoner om fattigdom, likestilling, sosial arv og befolkning.", lenke: "oppdrag/sosial-ulikhet.html" },
+        { type: "Læringssti", tittel: "Mange land – én byggeplass", tekst: "Det flerkulturelle Norge, rettigheter og samarbeid på byggeplassen.", lenke: "oppdrag/mange-land-en-byggeplass.html" },
+      ] },
+      { id: "globalt", navn: "Verden og bærekraft", tekst: "Globale utfordringer og samarbeid.", ressurser: [] },
+    ] },
+  { id: "norskopplaering", navn: "Norskopplæring", farge: "#8c1d4a",
+    tekst: "Norsk som andrespråk, med ord og situasjoner fra yrket.",
+    tema: [
       { id: "kort-botid", navn: "Robust til eksamen: kort botid", tekst: "For elever som følger læreplanen i norsk for språklige minoriteter med kort botid i Norge. Treningen er laget ut fra tidligere gitte eksamensoppgaver til skriftlig eksamen. De nye tekstene du øver på, og tegningene, er laget med kunstig intelligens (AI).", ressurser: [
         { gruppe: "Start her", type: "Øving", tittel: "Slik er prøven", tekst: "De tre oppgavene, oppgaveordene og en plan for hvordan du skriver.", lenke: "oppdrag/kort-botid/slik-er-proven.html", miniatyr: "bilder/oppgaveark.svg" },
         { gruppe: "Start her", type: "Øving", tittel: "Ord og uttrykk du trenger", tekst: "Faste uttrykk fra arbeidslivet, oppgaveordene og bindeord.", lenke: "oppdrag/kort-botid/ord-og-uttrykk.html", miniatyr: "bilder/blyant-nokkel.svg" },
@@ -121,20 +136,6 @@ const FAG = [
         { gruppe: "Oppgave 3: 200–250 ord uten vedlegg", type: "Øving", tittel: "Skriv om jobben", tekst: "Reflekter over hvordan du kan være en god kollega.", lenke: "oppdrag/kort-botid/skriv-om-jobben.html", miniatyr: "bilder/mote.svg" },
         { gruppe: "Øvingssett: hele prøven", type: "Prøve", tittel: "Øvingssett: hele prøven", tekst: "Oppgave 1, 2a eller 2b, og 3a eller 3b, med egne vedlegg.", lenke: "oppdrag/kort-botid/ovingssett.html", miniatyr: "bilder/kalender.svg" },
       ] },
-    ] },
-  { id: "samfunnskunnskap", navn: "Samfunnskunnskap", farge: "#1f4e8c",
-    tekst: "Mennesker, samfunn, demokrati og økonomi.",
-    tema: [
-      { id: "identitet", navn: "Identitet og fellesskap", tekst: "Hvem er du, og hvor hører du til?", ressurser: [] },
-      { id: "demokrati", navn: "Demokrati og medborgerskap", tekst: "Politikk, rettigheter og deltakelse.", ressurser: [] },
-      { id: "arbeidsliv", navn: "Arbeidsliv og økonomi", tekst: "Rettigheter på jobb, privatøkonomi og skatt.", ressurser: [
-        { type: "Læringssti", tittel: "Sosial likhet og ulikhet", tekst: "Ni stasjoner om fattigdom, likestilling, sosial arv og befolkning.", lenke: "oppdrag/sosial-ulikhet.html" },
-      ] },
-      { id: "globalt", navn: "Verden og bærekraft", tekst: "Globale utfordringer og samarbeid.", ressurser: [] },
-    ] },
-  { id: "norskopplaering", navn: "Norskopplæring", farge: "#8c1d4a",
-    tekst: "Norsk som andrespråk, med ord og situasjoner fra yrket.",
-    tema: [
       { id: "bygg-og-anlegg", navn: "Bygg og anlegg", tekst: "Fagord, sikkerhet og kommunikasjon på byggeplassen.", ressurser: [] },
       { id: "elektro", navn: "Elektro", tekst: "Fagord, sikkerhet og kommunikasjon i elektrofaget.", ressurser: [] },
       { id: "grammatikkoving", navn: "Grammatikkøving", tekst: "Øv på ordklasser, bøying og setninger.", ressurser: [
