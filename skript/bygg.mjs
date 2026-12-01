@@ -33,7 +33,7 @@ function avhengigheter(start) {
   while (ko.length) {
     const fil = ko.pop();
     if (!/\.(html|js|css|svg)$/.test(fil) || fil.endsWith(".min.js")) continue;
-    for (const [, ref] of les(path.posix.join(KILDE, fil)).matchAll(/["'(]([^"'()\s<>]+\.(?:js|css|svg|png|jpe?g|webp|gif|mp3|mp4|ttf|woff2|pdf))(?:\?[^"'()\s]*)?["')]/gi)) {
+    for (const [, ref] of les(path.posix.join(KILDE, fil)).matchAll(/["'(]([^"'()\s<>]+\.(?:js|css|svg|png|jpe?g|webp|gif|mp3|mp4|ttf|woff2|pdf|docx))(?:\?[^"'()\s]*)?["')]/gi)) {
       for (const base of [path.posix.dirname(fil), path.posix.dirname(start)]) {
         const mal = path.posix.join(base, ref);
         if (mal.startsWith("..") || funnet.has(mal) || !fs.existsSync(path.join(KILDE, mal))) continue;
