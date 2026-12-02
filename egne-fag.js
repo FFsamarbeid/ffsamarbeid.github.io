@@ -5,6 +5,17 @@
 
 const EGNE_FAG = [
   {
+    "id": "norsk",
+    "tema": [
+      {
+        "id": "arsplan",
+        "navn": "Årsplaner",
+        "tekst": "Årsplaner fra kolleger.",
+        "ressurser": []
+      }
+    ]
+  },
+  {
     "id": "engelsk",
     "navn": "Engelsk",
     "farge": "#6b2a6e",
