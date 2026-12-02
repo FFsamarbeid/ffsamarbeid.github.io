@@ -88,8 +88,14 @@ for (const [, del] of deler(fellesfag)) {
   }
 }
 
+// Egne temaer i et fellesfag-fag (samme id) legges til i det faget
+const alleEgne = hent("egne-fag.js", "EGNE_FAG");
+for (const e of alleEgne) {
+  const f = fellesfag.find(f => f.id === e.id);
+  if (f) f.tema.push(...(e.tema || []).filter(t => !f.tema.some(x => x.id === t.id)));
+}
 // Egne fag settes inn foran Norskopplæring
-const egne = hent("egne-fag.js", "EGNE_FAG").filter(e => !fellesfag.some(f => f.id === e.id));
+const egne = alleEgne.filter(e => !fellesfag.some(f => f.id === e.id));
 const sist = fellesfag.findIndex(f => f.id === "norskopplaering");
 const FAG = [...fellesfag];
 FAG.splice(sist < 0 ? FAG.length : sist, 0, ...egne);
